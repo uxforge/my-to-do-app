@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModernTodo - Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ModernTodo</h1>
+            <p>Smart Task Management Made Simple</p>
+            <div class="controls">
+                <button class="control-btn active" onclick="setView('all')">All Tasks</button>
+                <button class="control-btn" onclick="setView('active')">Active</button>
+                <button class="control-btn" onclick="setView('completed')">Completed</button>
+                <button class="control-btn" onclick="setView('today')">Due Today</button>
+                <button class="control-btn" onclick="setView('overdue')">Overdue</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="task-form">
+                    <h3 style="margin-bottom: 20px; color: #333;">Add New Task</h3>
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="Enter task title...">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" placeholder="Add task description..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCategory">Category</label>
+                        <select id="taskCategory">
+                            <option value="general">General</option>
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="health">Health</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="education">Education</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date</label>
+                        <input type="date" id="taskDueDate">
+                    </div>
+                    <button class="btn" onclick="addTask()">Add Task</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search tasks..." onkeyup="searchTasks()">
+                </div>
+
+                <div class="stats">
+                    <h3>Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalTasks">0</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="completedTasks">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="activeTasks">0</span>
+                            <span class="stat-label">Active</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="overdueTasks">0</span>
+                            <span class="stat-label">Overdue</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="filter-tags">
+                    <div class="filter-tag active" onclick="filterByCategory('all')">All</div>
+                    <div class="filter-tag" onclick="filterByCategory('work')">Work</div>
+                    <div class="filter-tag" onclick="filterByCategory('personal')">Personal</div>
+                    <div class="filter-tag" onclick="filterByCategory('health')">Health</div>
+                    <div class="filter-tag" onclick="filterByCategory('shopping')">Shopping</div>
+                    <div class="filter-tag" onclick="filterByCategory('education')">Education</div>
+                </div>
+
+                <div class="data-management">
+                    <h4 style="margin-bottom: 15px; color: #333;">Data Management</h4>
+                    <div style="display: flex; gap: 10px; flex-direction: column;">
+                        <button class="action-btn" style="background: #28a745; color: white; width: 100%; padding: 8px;" onclick="exportTasks()">Export Tasks</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importTasks(event)">
+                        <button class="action-btn" style="background: #007bff; color: white; width: 100%; padding: 8px;" onclick="document.getElementById('importFile').click()">Import Tasks</button>
+                        <button class="action-btn" style="background: #dc3545; color: white; width: 100%; padding: 8px;" onclick="clearAllTasks()">Clear All Tasks</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-list" id="taskList">
+                <div class="empty-state">
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first task to get started with managing your productivity.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
